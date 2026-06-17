@@ -532,7 +532,10 @@ static bool compare_track(struct track *t1, struct track *t2, char **langs, bool
     }
     if (t1->auto_loaded != t2->auto_loaded)
         return !t1->auto_loaded;
-    int l1 = mp_match_lang(langs, t1->lang), l2 = mp_match_lang(langs, t2->lang);
+    int l1_orig = t1->original_track ? mp_match_lang(langs, "orig") : 0;
+    int l2_orig = t2->original_track ? mp_match_lang(langs, "orig") : 0;
+    int l1 = MPMAX(mp_match_lang(langs, t1->lang), l1_orig);
+    int l2 = MPMAX(mp_match_lang(langs, t2->lang), l2_orig);
     if (!os_langs && l1 != l2)
         return l1 > l2;
     if (t1->forced_select != t2->forced_select)
